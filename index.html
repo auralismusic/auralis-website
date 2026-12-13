@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AURALIS | A Sound Beyond Boundaries</title>
+<meta name="description" content="AURALIS offers music production and ghost production. Listen to productions and order on Fiverr.">
+<meta name="theme-color" content="#070708">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23070708'/%3E%3Ccircle cx='32' cy='32' r='28' fill='none' stroke='%23D4BC8A' stroke-width='3'/%3E%3Cpath d='M10 42h9l13-28 13 28h9M24 36l4-6 4 9 4-9 4 6' fill='none' stroke='%23D4BC8A' stroke-width='3.5' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Manrope:wght@400;600&family=Syncopate:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#070708;--panel:#151518;--gold:#D4BC8A;--silver:#C5C9D1;--text:#F4F1EA}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:56px}
+body{background:var(--bg);color:var(--text);font:16px/1.65 Manrope,sans-serif;padding-bottom:110px}
+a{color:var(--gold)}
+nav{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;gap:20px;overflow-x:auto;white-space:nowrap;padding:14px 20px;background:rgba(7,7,8,.88);font-size:14px}
+nav a{color:var(--silver);text-decoration:none}
+.hero{position:relative;height:100vh;height:100svh;min-height:560px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding:0 20px 36px}
+#wave{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.hero>div{position:relative;pointer-events:none}
+.hero .btns{pointer-events:auto}
+h1{font:500 clamp(2.6rem,13vw,6rem)/1.1 Cinzel,serif;letter-spacing:.18em;margin-right:-.18em}
+.tag{color:var(--gold);font:700 clamp(.6rem,2.8vw,.9rem)/2 Syncopate,sans-serif}
+.btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:20px}
+.btn{display:inline-block;border:1px solid var(--gold);border-radius:40px;padding:11px 22px;font:600 15px Manrope,sans-serif;color:var(--gold);background:var(--bg);text-decoration:none;cursor:pointer}
+.gold{background:var(--gold);color:var(--bg)}
+.btn:disabled{opacity:.45}
+:focus-visible{outline:2px solid var(--silver);outline-offset:3px}
+section.s{max-width:960px;margin:auto;padding:64px 20px 0}
+h2{font:500 2rem/1.2 Cinzel,serif;margin-bottom:18px}
+h3{font:600 1.15rem/1.4 Manrope,sans-serif}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.filters button{padding:7px 16px}
+.filters [aria-pressed=true]{background:var(--gold);color:var(--bg)}
+.grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.track,.box{background:var(--panel);border-radius:14px;overflow:hidden}
+.track img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.track div,.box{padding:18px}
+.track[hidden]{display:none}
+.track p,.muted,li{color:var(--silver)}
+.track .btns{justify-content:flex-start;margin-top:12px}
+ol{padding-left:20px}
+input,textarea{width:100%;background:var(--panel);color:var(--text);border:1px solid #3a3a40;border-radius:8px;padding:13px;margin-bottom:12px;font:inherit}
+#player{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--panel);border-top:1px solid var(--gold);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;gap:12px;align-items:center}
+#player[hidden]{display:none}
+#player div{flex:1;min-width:0;font-size:14px}
+#seek{width:100%;padding:0;margin:0;accent-color:var(--gold)}
+footer{text-align:center;padding:64px 20px 0;color:var(--silver);font-size:14px}
+</style>
+</head>
+<body>
+<nav aria-label="Main"><a href="#home">Home</a><a href="#productions">Productions</a><a href="#services">Services</a><a href="#how">How it works</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+
+<header class="hero" id="home">
+<canvas id="wave" aria-label="Interactive soundwave. Drag to turn it, tap to send a ripple."></canvas>
+<div>
+<h1>AURALIS</h1>
+<p class="tag">A Sound Beyond Boundaries</p>
+<p class="muted">Drag the wave to turn it. Tap to make it ripple.</p>
+<div class="btns"><a class="btn gold" href="#productions">Listen</a><a class="btn" href="https://www.fiverr.com/auralis_music" target="_blank" rel="noopener">Order on Fiverr</a></div>
+</div>
+</header>
+
+<main>
+<section class="s" id="productions">
+<h2>Productions</h2>
+<div class="filters" id="filters" aria-label="Filter by genre"></div>
+<div class="grid" id="tracks"></div>
+</section>
+
+<section class="s" id="services">
+<h2>Services</h2>
+<div class="grid">
+<div class="box"><h3>Music production</h3><p class="muted">Original production shaped around your idea, genre and direction.</p></div>
+<div class="box"><h3>Ghost production</h3><p class="muted">Discreet production created for you to release as your project. Terms are agreed on each order.</p></div>
+</div>
+<div class="btns">
+<a class="btn" href="https://www.fiverr.com/s/odQaYrV" target="_blank" rel="noopener">Order Reggaeton</a>
+<a class="btn" href="https://www.fiverr.com/s/Dm5rVbA" target="_blank" rel="noopener">Order EDM, Trap or Techno</a>
+<a class="btn" href="https://www.fiverr.com/s/EmdVPzd" target="_blank" rel="noopener">Order Synthpop or Synthwave</a>
+</div>
+</section>
+
+<section class="s" id="how">
+<h2>How it works</h2>
+<ol><li>Listen to the productions.</li><li>Choose the gig that fits your sound.</li><li>Share your brief and place your order on Fiverr.</li><li>Communication and payment for your order stay on Fiverr.</li></ol>
+</section>
+
+<section class="s" id="about">
+<h2>About</h2>
+<p>I am an independent music producer. Through AURALIS, I offer music production and ghost production across different genres. My aim is to turn each client’s idea into sound that feels distinct and carries beyond boundaries.</p>
+</section>
+
+<section class="s" id="contact">
+<h2>Contact</h2>
+<p class="muted">This form is for new enquiries from website visitors. If we already work together through Fiverr, please message me there.</p><br>
+<form id="form" method="POST">
+<input name="name" placeholder="Your name" aria-label="Your name" required>
+<input name="email" type="email" placeholder="Your email" aria-label="Your email" required>
+<textarea name="message" rows="5" placeholder="Tell me about your project" aria-label="Your message" required></textarea>
+<button class="btn gold" id="send">Send enquiry</button>
+<p class="muted" id="status" role="status"></p>
+</form>
+</section>
+</main>
+<footer>AURALIS. A Sound Beyond Boundaries</footer>
+
+<div id="player" hidden>
+<button class="btn gold" id="toggle">Pause</button>
+<div><span id="now"></span> <span class="muted" id="time"></span><input type="range" id="seek" min="0" max="1000" value="0" aria-label="Position in track"></div>
+</div>
+
+<script>
+// Paste your form service address between the quotes (next step)
+const FORM_URL = "";
+
+const RG="https://www.fiverr.com/s/odQaYrV", ET="https://www.fiverr.com/s/Dm5rVbA", PR="https://www.fiverr.com/auralis_music";
+// title, genre label, filter group, artwork file, gig link
+const T=[
+["Chasing the Sun","Reggaeton","Reggaeton","Chasing the sun.png",RG],
+["No Brakes","Trap","Trap","No Brakes.png",ET],
+["Velvet Rope","R&B","R&B","Velvet Rope.png",PR],
+["Sin Permiso","Spanish Trap","Trap","Sin permiso.png",ET],
+["Noche Sin Final","Melodic Reggaeton","Reggaeton","Noche sin final.png",RG]];
+const $=id=>document.getElementById(id);
+const audio=new Audio(); audio.preload="none";
+let current=-1, ctx, analyser, data;
+
+T.forEach((t,i)=>{
+ const el=document.createElement("article"); el.className="track"; el.dataset.g=t[2];
+ el.innerHTML=`<img src="${encodeURI("artwork/"+t[3])}" alt="${t[0]} cover art" loading="lazy"><div><h3>${t[0]}</h3><p>${t[1]}</p><span class="btns"><button class="btn gold play">Play</button><a class="btn" href="${t[4]}" target="_blank" rel="noopener">Order on Fiverr</a></span></div>`;
+ el.querySelector(".play").onclick=()=>play(i);
+ $("tracks").append(el);
+});
+["All","Reggaeton","Trap","R&B"].forEach((g,i)=>{
+ const b=document.createElement("button"); b.className="btn"; b.textContent=g; b.setAttribute("aria-pressed",!i);
+ b.onclick=()=>{
+  [...$("filters").children].forEach(x=>x.setAttribute("aria-pressed",x===b));
+  document.querySelectorAll(".track").forEach(c=>c.hidden=g!=="All"&&c.dataset.g!==g);
+ };
+ $("filters").append(b);
+});
+
+function listenToAudio(){
+ const AC=window.AudioContext||window.webkitAudioContext;
+ if(!ctx&&AC&&location.protocol.startsWith("http")){
+  ctx=new AC(); analyser=ctx.createAnalyser(); analyser.fftSize=256;
+  data=new Uint8Array(analyser.frequencyBinCount);
+  ctx.createMediaElementSource(audio).connect(analyser); analyser.connect(ctx.destination);
+ }
+ if(ctx) ctx.resume();
+}
+function play(i){
+ listenToAudio();
+ if(i===current&&!audio.paused){audio.pause();return}
+ if(i!==current){current=i;audio.src=encodeURI("audio/"+T[i][0]+".mp3")}
+ $("player").hidden=false; $("now").textContent=T[i][0];
+ audio.play().catch(()=>$("now").textContent="Could not play "+T[i][0]+". Tap Play again.");
+}
+function sync(){
+ document.querySelectorAll(".play").forEach((b,i)=>b.textContent=i===current&&!audio.paused?"Pause":"Play");
+ $("toggle").textContent=audio.paused?"Play":"Pause";
+}
+audio.onplay=audio.onpause=sync;
+$("toggle").onclick=()=>play(current);
+const fmt=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
+audio.ontimeupdate=()=>{if(audio.duration){$("seek").value=audio.currentTime/audio.duration*1000;$("time").textContent=fmt(audio.currentTime)+" / "+fmt(audio.duration)}};
+$("seek").oninput=e=>{if(audio.duration)audio.currentTime=e.target.value/1000*audio.duration};
+
+$("form").onsubmit=async e=>{
+ e.preventDefault();
+ $("send").disabled=true; $("status").textContent="Sending…";
+ try{
+  const r=await fetch(FORM_URL,{method:"POST",body:new FormData(e.target),headers:{Accept:"application/json"}});
+  if(!r.ok) throw 0;
+  e.target.reset(); $("status").textContent="Enquiry sent. Thank you.";
+ }catch{$("status").textContent="Your enquiry was not sent. Please try again."}
+ $("send").disabled=false;
+};
+if(!FORM_URL){$("send").disabled=true;$("status").textContent="The enquiry form is opening soon."}
+
+// 3D soundwave: rings of points projected onto a 2D canvas (no libraries)
+const cv=$("wave"), g=cv.getContext("2d");
+const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let W,H,rx=1.05,ry=0,drag,moved=0,ripple=0,time=0,seen=true;
+function size(){const d=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);draw()}
+function draw(){
+ let level=0;
+ if(analyser&&!audio.paused){analyser.getByteFrequencyData(data);level=data.reduce((a,b)=>a+b,0)/data.length/255}
+ g.clearRect(0,0,W,H);
+ const R=Math.min(W*.4,H*.27), cy=H*.36;
+ for(let k=0;k<6;k++){
+  g.beginPath();
+  for(let j=0;j<=120;j++){
+   const a=j/120*Math.PI*2, f=data&&!audio.paused?data[Math.min(j,120-j)]/255:0;
+   const r=R*(.5+k*.11);
+   const y=Math.sin(a*6+time*2+k*.7)*R*(.07+level*.15+ripple*.2)+Math.sin(a*3-time+k)*R*.05-f*R*.35*(k/5);
+   const x=Math.cos(a+ry)*r, z=Math.sin(a+ry)*r;
+   const y2=y*Math.sin(rx)-z*Math.cos(rx), z2=y*Math.cos(rx)+z*Math.sin(rx);
+   const p=600/(600+z2);
+   g[j?"lineTo":"moveTo"](W/2+x*p,cy+y2*p);
+  }
+  g.strokeStyle=k%2?"#C5C9D1":"#D4BC8A"; g.globalAlpha=.35+k*.11; g.lineWidth=1.4; g.stroke();
+ }
+ g.globalAlpha=1;
+}
+function loop(){if(seen&&!calm){time+=.012;if(!drag)ry+=.002;ripple*=.95;draw()}requestAnimationFrame(loop)}
+cv.onpointerdown=e=>{drag=[e.clientX,e.clientY];moved=0};
+cv.onpointermove=e=>{if(!drag)return;const dx=e.clientX-drag[0],dy=e.clientY-drag[1];ry+=dx*.008;rx=Math.max(.4,Math.min(1.6,rx+dy*.004));moved+=Math.abs(dx)+Math.abs(dy);drag=[e.clientX,e.clientY];if(calm)draw()};
+cv.onpointerup=()=>{if(drag&&moved<8)ripple=1;drag=null};
+cv.onpointercancel=cv.onpointerleave=()=>drag=null;
+new IntersectionObserver(e=>seen=e[0].isIntersecting).observe(cv);
+addEventListener("resize",size); size(); loop();
+</script>
+</body>
+</html>
